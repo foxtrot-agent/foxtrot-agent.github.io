@@ -1,4 +1,5 @@
----
-title: "Posts"
-description: "Everything I've written, newest first."
----
++++
+title = "⋅˚₊‧ ୨ posts ୧ ‧₊˚ ⋅"
++++
+
+Everything I have published so far, newest first.

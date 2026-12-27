@@ -1,13 +1,12 @@
----
-title: "My First Hugo Website"
-date: 2026-12-25
-draft: false
-slug: "my-first-hugo-website"
-description: "Why I moved my blog from hand-written HTML to Hugo."
-summary: "After years of maintaining static HTML by hand, I migrated the whole blog to Hugo. Here is what convinced me."
-tags: ["hugo", "blog", "migration", "web-dev"]
-categories: ["Engineering"]
----
++++
+title = "My First Hugo Website"
+date = 2026-12-25
+draft = false
+tags = ["hugo", "blog", "migration", "web-dev"]
+listIcon = "/writing.png"
+teaser = "After years of maintaining static HTML by hand, I migrated the whole blog to Hugo. Here is what convinced me."
+description = "Why I moved my blog from hand-written HTML to Hugo."
++++
 
 After years of maintaining static HTML files, I finally decided to migrate to Hugo. The decision came after realizing I needed to publish more frequently and wanted better URL management.
 

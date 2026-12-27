@@ -1,13 +1,12 @@
----
-title: "3 Productivity Tools I Can't Live Without"
-date: 2026-12-22
-draft: false
-slug: "3-productivity-tools"
-description: "The three pieces of software that carry my daily workflow."
-summary: "I spend most of my day in front of a computer. These are the three tools I would install first on any new machine."
-tags: ["productivity", "tools", "software", "workflow"]
-categories: ["Tooling"]
----
++++
+title = "3 Productivity Tools I Can't Live Without"
+date = 2026-12-22
+draft = false
+tags = ["productivity", "tools", "software", "workflow"]
+listIcon = "/writing.png"
+teaser = "I spend most of my day in front of a computer. These are the three tools I would install first on any new machine."
+description = "The three pieces of software that carry my daily workflow."
++++
 
 As someone who spends most of my time in front of a computer, having the right productivity tools makes a huge difference. Here are my top 3 that I use every single day:
 
@@ -15,7 +14,7 @@ As someone who spends most of my time in front of a computer, having the right p
 
 Obsidian has completely changed how I organize my thoughts. It's a local-first knowledge base that works with plain markdown files. Key features:
 
-- **Linking**: Create links between notes with `[[wikilinks]]` or `[](links)`
+- **Linking**: Create links between notes with `[[wikilinks]]` or `[label](url)`
 - **Graph view**: Visualize connections between your notes
 - **Plugins**: Extensive plugin ecosystem (Dataview, Templater, etc.)
 - **Offline-first**: All your notes are stored locally
@@ -37,10 +36,10 @@ I used to think I spent 80% of my day on "important work." Turns out, it was clo
 
 VS Code has become my Swiss army knife for all things development:
 
-- **Extensions**: Language support, GitLens, Docker, and more built-in
-- **Terminal**: Integrated terminal keeps the workflow smooth
-- **Snippets**: Custom code snippets for repetitive tasks
-- **Remote-SSH**: Edit files directly on remote servers
+- **Extensions**: language support, GitLens, Docker and thousands more
+- **Terminal**: integrated terminal keeps the workflow smooth
+- **Snippets**: custom code snippets for repetitive tasks
+- **Remote-SSH**: edit files directly on remote servers
 
 The extension ecosystem means I have everything I need in one app, reducing context-switching between different tools.
 

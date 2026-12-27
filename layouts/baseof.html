@@ -1,0 +1,99 @@
+<!doctype html>
+<html
+    lang="{{ site.Language.Locale }}"
+    dir="{{ or site.Language.Direction `ltr` }}"
+>
+    <head>
+        {{ partial "head.html" . }}
+    </head>
+    <body>
+        <header>{{ partial "header.html" . }}</header>
+
+        <div class="flex justify-center">
+            <img src="/border-home1.png" alt="" />
+        </div>
+
+        <main>
+            <div class="mx-auto w-full max-w-4xl px-4 py-6">
+                {{ block "main" . }}{{ end }}
+            </div>
+        </main>
+
+        {{/* The two most recent items are surfaced on the home page only —
+             section and taxonomy pages already list everything. */}}
+        {{ if .IsHome }}
+        <div class="mx-auto w-full max-w-4xl px-4 py-2 mt-8">
+            <img src="/recent-work.png" alt="recent work" />
+        </div>
+        <div class="mx-auto w-full max-w-4xl px-4 py-4">
+            {{ $candidates := where site.RegularPages "Type" "in" (slice "posts" "post" "blog") }}
+            {{ if lt (len $candidates) 2 }}
+                {{ $candidates = site.RegularPages }}
+            {{ end }}
+
+            {{ $allItems := slice }}
+            {{ range $candidates }}
+                {{ $allItems = $allItems | append (dict "type" "post" "data" . "sortDate" .Date) }}
+            {{ end }}
+            {{ range site.Sections }}
+                {{ range .Params.externalLinks }}
+                    {{ $allItems = $allItems | append (dict "type" "link" "data" . "sortDate" (time .date)) }}
+                {{ end }}
+            {{ end }}
+            {{ $recentItems := first 2 (sort $allItems "sortDate" "desc") }}
+
+            <div class="grid lg:grid-cols-2 gap-4">
+                {{ range $recentItems }}
+                    {{ if eq .type "post" }}
+                        {{ $post := .data }}
+                        <a
+                            href="{{ $post.RelPermalink }}"
+                            class="not-prose block relative cursor-pointer flex flex-col space-y-4 rounded-lg border border-white p-6 transition-all duration-150 hover:border-pink-300 group focus:outline-none focus:ring-2 focus:ring-pink-300"
+                            aria-label="{{ $post.LinkTitle }}"
+                        >
+                            <h3 class="font-semibold flex items-center gap-2">
+                                {{ with $post.Params.listIcon }}<img src="{{ . }}" alt="" />{{ end }}
+                                {{ $post.LinkTitle }}
+                            </h3>
+
+                            {{ with $post.Params.teaser }}
+                                <p><em>{{ . }}</em></p>
+                            {{ else }}
+                                {{ with $post.Params.description }}
+                                    <p><em>{{ . }}</em></p>
+                                {{ else }}
+                                    <p><em>{{ $post.Summary }}</em></p>
+                                {{ end }}
+                            {{ end }}
+
+                            <span class="self-start text-sm text-white underline">Read more →</span>
+                        </a>
+                    {{ else if eq .type "link" }}
+                        {{ $link := .data }}
+                        <a
+                            href="{{ $link.url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="not-prose block relative cursor-pointer flex flex-col space-y-4 rounded-lg border border-white p-6 transition-all duration-150 hover:border-pink-300 group focus:outline-none focus:ring-2 focus:ring-pink-300"
+                            aria-label="{{ $link.title }}"
+                        >
+                            <h3 class="font-semibold flex items-center gap-2">
+                                {{ with $link.icon }}<img src="{{ . }}" alt="" />{{ end }}
+                                {{ $link.title }}
+                            </h3>
+                            {{ with $link.teaser }}<p><em>{{ . }}</em></p>{{ end }}
+                            <span class="self-start text-sm text-white underline">Read more →</span>
+                        </a>
+                    {{ end }}
+                {{ end }}
+            </div>
+        </div>
+        {{ end }}
+
+        <div class="flex justify-center">
+            <img src="/border-home1.png" alt="" />
+        </div>
+
+        <footer>{{ partial "footer.html" . }}</footer>
+    </body>
+</html>

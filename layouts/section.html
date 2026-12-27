@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{ $posts := sort .RegularPagesRecursive "Date" "desc" }}
+
+<h1 class="text-3xl font-bold mb-8">{{ .Title }}</h1>
+
+{{ with .Content }}<div class="mb-8">{{ . }}</div>{{ end }}
+
+{{ if $posts }}
+  <div class="grid gap-6 mt-8">
+    {{ range $posts }}
+      {{ $icon := or .Params.listIcon .Params.icon }}
+      {{ if not $icon }}{{ $icon = "/writing.png" }}{{ end }}
+
+      {{ $teaser := or .Params.teaser .Params.description .Summary }}
+
+      <a href="{{ .RelPermalink }}" class="block">
+        <article class="not-prose flex cursor-pointer flex-col space-y-4 rounded-lg border border-transparent p-6 transition-all duration-150 hover:border-pink-300">
+          <h2 class="text-xl font-semibold">
+            <span class="text-white flex items-center">
+              <img src="{{ $icon }}" alt="" class="mr-2">
+              {{ .LinkTitle }}
+            </span>
+          </h2>
+          <ul class="pl-5">
+            <li><time class="text-sm text-gray-300">{{ .Date.Format "January 2, 2006" }}</time></li>
+            {{ with $teaser }}<li><em>{{ . | plainify | truncate 140 }}</em></li>{{ end }}
+          </ul>
+        </article>
+      </a>
+    {{ end }}
+  </div>
+{{ else }}
+  <p class="text-gray-400 mt-8">Nothing published here yet.</p>
+{{ end }}
+{{ end }}
