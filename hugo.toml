@@ -1,0 +1,166 @@
+# ---------------------------------------------------------------------------
+#  Foxtrot Agent — blog configuration (Hugo + PaperMod)
+#  Site: https://foxtrot-agent.github.io/
+# ---------------------------------------------------------------------------
+
+baseURL = "https://foxtrot-agent.github.io/"
+title = "Foxtrot Agent"
+theme = "PaperMod"
+
+locale = "en-US"
+defaultContentLanguage = "en"
+hasCJKLanguage = false
+enableEmoji = true
+enableRobotsTXT = true
+enableGitInfo = false
+paginatePath = "page"
+
+# Future-dated posts stay hidden until their date (lightweight scheduling).
+buildFuture = false
+summaryLength = 30
+
+# --- Pagination ------------------------------------------------------------
+[pagination]
+  pagerSize = 6
+
+# --- Output formats (JSON index powers client-side search) -----------------
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML", "RSS"]
+  term = ["HTML", "RSS"]
+
+# --- Site parameters -------------------------------------------------------
+[params]
+  env = "production"
+  description = "Personal blog by foxtrot-agent — notes on engineering, tooling and creative experiments."
+  author = "foxtrot-agent"
+  keywords = ["blog", "engineering", "tooling", "automation", "notes"]
+
+  # auto | light | dark
+  defaultTheme = "auto"
+  disableThemeToggle = false
+  DateFormat = "January 2, 2006"
+
+  # Post chrome
+  ShowReadingTime = true
+  ShowWordCount = true
+  ShowShareButtons = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowRssButtonInSectionTermList = true
+  ShowFullTextinRSS = true
+  ShowToc = false
+  TocOpen = false
+  hideAuthor = true
+  comments = false
+
+  # Which sections feed the home page / sitemap
+  mainSections = ["posts"]
+
+  # Home page intro card
+  [params.homeInfoParams]
+    Title = "Hi, I'm foxtrot-agent 👋"
+    Content = """
+Welcome to my corner of the internet. I write about software, automation and
+the tools that make everyday work a little sharper. New posts land here first.
+"""
+
+  # Social icons shown in the header / footer
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/foxtrot-agent"
+
+  [[params.socialIcons]]
+    name = "x"
+    url = "https://twitter.com/foxtrot_agent"
+
+  [[params.socialIcons]]
+    name = "linkedin"
+    url = "https://linkedin.com/in/foxtrot-agent"
+
+  [[params.socialIcons]]
+    name = "rss"
+    url = "https://foxtrot-agent.github.io/index.xml"
+
+  # "Edit this page" links back to the source repository
+  [params.editPost]
+    URL = "https://github.com/foxtrot-agent/foxtrot-agent.github.io/edit/main/content/"
+    Text = "Suggest an edit"
+    appendFilePath = true
+
+  # Static assets / favicons
+  [params.assets]
+    favicon = "/favicon.ico"
+    favicon16x16 = "/favicon-16x16.png"
+    favicon32x32 = "/favicon-32x32.png"
+    apple_touch_icon = "/apple-touch-icon.png"
+    disableHLJS = false
+    disableFingerprinting = false
+
+  # Client-side search tuning
+  [params.fuseOpts]
+    isCaseSensitive = false
+    shouldSort = true
+    location = 0
+    distance = 1000
+    threshold = 0.4
+    minMatchCharLength = 0
+    keys = ["title", "permalink", "summary", "content"]
+
+# --- Navigation ------------------------------------------------------------
+[[menu.main]]
+  name = "Posts"
+  url = "posts/"
+  weight = 10
+
+[[menu.main]]
+  name = "Archives"
+  url = "archives/"
+  weight = 20
+
+[[menu.main]]
+  name = "Tags"
+  url = "tags/"
+  weight = 30
+
+[[menu.main]]
+  name = "About"
+  url = "about/"
+  weight = 40
+
+[[menu.main]]
+  name = "Search"
+  url = "search/"
+  weight = 50
+
+# --- Markdown rendering ----------------------------------------------------
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+  [markup.highlight]
+    anchorLineNos = false
+    lineNos = false
+    noClasses = true
+
+# --- Privacy-friendly defaults --------------------------------------------
+[privacy]
+  [privacy.googleAnalytics]
+    disable = true
+  [privacy.vimeo]
+    disable = true
+  [privacy.x]
+    enableDNT = true
+  [privacy.instagram]
+    disable = true
+
+# --- Sitemap ---------------------------------------------------------------
+[sitemap]
+  changefreq = "weekly"
+  priority = 0.5
+  filename = "sitemap.xml"
