@@ -1,0 +1,24 @@
+{{- /*
+Affiche la liste des termes d'une taxonomie rattachés à la page.
+(Version française du partial du thème.)
+
+@context {page} page La page courante.
+@context {string} taxonomy La taxonomie.
+
+@example: {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
+*/}}
+
+{{- $page := .page }}
+{{- $taxonomy := .taxonomy }}
+
+{{- with $page.GetTerms $taxonomy }}
+  {{- $label := "Étiquettes" }}
+  <div>
+    <div>{{ $label }} :</div>
+    <ul>
+      {{- range . }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+  </div>
+{{- end }}

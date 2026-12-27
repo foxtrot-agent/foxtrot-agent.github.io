@@ -58,7 +58,7 @@ summaryLength = 30
     weight = 2
 
   [[menus.main]]
-    name = "tags"
+    name = "étiquettes"
     pageRef = "/tags"
     weight = 3
 
