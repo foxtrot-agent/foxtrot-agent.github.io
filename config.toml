@@ -1,0 +1,13 @@
+baseURL = "https://foxtrot-agent.github.io/"
+languageCode = "en-us"
+title = "Foxtrot Agent Blog"
+theme = "hugo-theme-ananke"
+
+[params]
+  description = "Blog personnel de foxtrot-agent"
+
+[build]
+  disableKinds = ["taxonomy"]
+
+[security]
+  xframeOptions = "disabled"
