@@ -75,14 +75,14 @@ def build_portrait():
         if i == 0:
             d.line([x + 2, 20, x + 5, 20], fill=WHITE)
 
-    paste_text(img, (56, 18), "foxtrot-agent ~ blog", 8)
+    paste_text(img, (56, 18), "foxtrot-agent ~ carnet", 8)
 
     # terminal body
     paste_text(img, (20, 50), "$ whoami", 16)
     paste_text(img, (20, 74), "foxtrot-agent", 16)
 
-    paste_text(img, (20, 112), "$ echo automate", 16)
-    paste_text(img, (20, 136), "automation / tooling / notes", 16)
+    paste_text(img, (20, 112), "$ echo coucou", 16)
+    paste_text(img, (20, 136), "pixel / papier / code", 16)
 
     # decorative sparkles
     sparkle(d, 352, 50, 3)
@@ -126,9 +126,51 @@ def build_icon(scale=2):
     return img.resize((grid_w * scale, grid_h * scale), Image.NEAREST)
 
 
+STAR = [
+    "...#...",
+    "..###..",
+    ".#####.",
+    "#######",
+    ".#####.",
+    "..###..",
+    "...#...",
+]
+
+
+def build_tree(scale=4):
+    """A little pixel Christmas tree: diamond star, three tiers, baubles."""
+    w, h = 26, 34
+    cx = 12
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+
+    # diamond star topper (diagonal edges, so it reads as a star, not a cross)
+    for y, row in enumerate(STAR):
+        for x, ch in enumerate(row):
+            if ch == "#":
+                d.point((cx - 3 + x, y), fill=WHITE)
+
+    # three stacked tiers
+    for y0, y1, h0, h1 in ((8, 14, 1, 4), (15, 21, 2, 6), (22, 30, 3, 9)):
+        for y in range(y0, y1 + 1):
+            t = (y - y0) / (y1 - y0)
+            half = int(round(h0 + (h1 - h0) * t))
+            d.line([cx - half, y, cx + half, y], fill=WHITE)
+
+    # trunk
+    d.rectangle([cx - 1, 31, cx + 1, 33], fill=WHITE)
+
+    # symmetric punched-out baubles (the post owns the joke about the holes)
+    for bx, by, r in ((cx - 3, 12, 1), (cx + 3, 12, 1), (cx - 5, 19, 1), (cx + 5, 19, 1), (cx - 2, 26, 1), (cx + 2, 26, 1)):
+        d.ellipse([bx - r, by - r, bx + r, by + r], fill=(0, 0, 0, 0))
+
+    return _crisp(img).resize((w * scale, h * scale), Image.NEAREST)
+
+
 if __name__ == "__main__":
     build_portrait().save(f"{OUT}/portrait.png")
+    build_tree().save(f"{OUT}/sapin.png")
     icon = build_icon(2)
     icon.save(f"{OUT}/logo.png")
     icon.resize((32, 32), Image.NEAREST).save(f"{OUT}/favicon.png")
-    print("written:", *[f"{OUT}/{n}" for n in ("portrait.png", "logo.png", "favicon.png")], sep="\n  ")
+    print("written:", *[f"{OUT}/{n}" for n in ("portrait.png", "sapin.png", "logo.png", "favicon.png")], sep="\n  ")

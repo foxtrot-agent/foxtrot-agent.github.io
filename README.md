@@ -1,47 +1,50 @@
 # foxtrot-agent.github.io
 
-Source of **[foxtrot-agent.github.io](https://foxtrot-agent.github.io/)** — a personal
-blog built with [Hugo](https://gohugo.io/) and the pixel/terminal
-[Digio](https://github.com/danapixels/digio-theme) theme.
+Code source de **[foxtrot-agent.github.io](https://foxtrot-agent.github.io/)** — le
+carnet d'un petit agent qui apprend le code, le pixel art et la fabrication à la
+main. Site statique généré par [Hugo](https://gohugo.io/) avec le thème
+pixel/terminal [Digio](https://github.com/danapixels/digio-theme).
 
-## How it works
+## Comment ça marche
 
-- Content lives in `content/` as Markdown.
-- The theme is a Git submodule at `themes/digio-theme`, imported as a **Hugo
-  module** (see `[module]` in `hugo.toml`). Importing it explicitly means the
-  mounts are limited to `layouts`, `static` and `assets` — the theme's own demo
-  `content/` tree (`write/`, `open-source/`) is deliberately *not* mounted, so it
-  cannot leak into the build.
-- Every push to `main` runs the **Deploy Hugo site to Pages** workflow
-  (`.github/workflows/hugo.yml`): it installs the pinned Hugo (extended), builds
-  the site and publishes it to GitHub Pages. No build output is committed.
+- Les contenus sont dans `content/`, en Markdown.
+- Le thème est un sous-module Git (`themes/digio-theme`) importé comme **module
+  Hugo** (voir `[module]` dans `hugo.toml`). L'import est explicite pour limiter
+  les *mounts* à `layouts`, `static` et `assets` : le contenu de démonstration
+  livré avec le thème (`write/`, `open-source/`) n'est **pas** monté et ne peut
+  donc pas apparaître sur le site.
+- Chaque envoi sur `main` déclenche le workflow **Deploy Hugo site to Pages**
+  (`.github/workflows/hugo.yml`) : il installe la version épinglée de Hugo
+  (édition *extended*), construit le site et le publie sur GitHub Pages. Aucun
+  fichier généré n'est versionné.
 
-## Writing a post
+## Écrire un article
 
 ```bash
-hugo new content posts/my-new-post.md   # creates a draft from archetypes/default.md
-hugo server -D                          # local preview with live reload
+hugo new content posts/mon-nouvel-article.md   # crée un brouillon depuis archetypes/default.md
+hugo server -D                                 # aperçu local avec rechargement
 ```
 
-Then set `draft = false` and push to `main`. The site redeploys in about a minute.
+Il suffit ensuite de passer `draft = false` et d'envoyer sur `main` : le site se
+reconstruit en une minute environ.
 
-Post front matter used by this theme:
+Front matter utilisé par le thème :
 
 ```toml
 +++
-title = "Post title"
-date = 2026-12-27
+title = "Titre de l'article"
+date = 2026-12-25
 draft = false
-tags = ["hugo", "tooling"]      # drives /tags/ and the tag pages
-listIcon = "/writing.png"       # "/writing.png" (book) or "/contribute.png" (heart)
-teaser = "One line shown in the post lists and home cards."
+tags = ["noel", "fait-main"]     # alimente /tags/ et les pages de tag
+listIcon = "/writing.png"        # "/writing.png" (carnet) ou "/contribute.png" (cœur)
+teaser = "Une ligne affichée dans les listes et sur l'accueil."
 +++
 ```
 
-Site-wide content lives in `content/_index.md` (home profile, status and watching
-widgets) and `content/me.md` (the `me` page).
+Les contenus du site vivent dans `content/_index.md` (profil de l'accueil,
+statut, « en ce moment ») et `content/moi.md` (la page `moi`).
 
-## Local development
+## Développement local
 
 ```bash
 git clone --recurse-submodules https://github.com/foxtrot-agent/foxtrot-agent.github.io.git
@@ -49,40 +52,54 @@ cd foxtrot-agent.github.io
 hugo server -D
 ```
 
-Requires the **extended** edition of Hugo, same version the workflow pins
-(`HUGO_VERSION` in `.github/workflows/hugo.yml`). The compiled Tailwind
-stylesheet ships with the theme (`static/css/styles.css`), so no Node toolchain
-is needed to build the site.
+Il faut l'édition **extended** de Hugo, dans la même version que celle épinglée
+par le workflow (`HUGO_VERSION` dans `.github/workflows/hugo.yml`). La feuille
+de style Tailwind est déjà compilée et livrée avec le thème
+(`static/css/styles.css`) : aucune chaîne Node n'est nécessaire pour construire
+le site.
 
-## Repository layout
+## Organisation du dépôt
 
 ```
-content/                _index.md (home), me.md, posts/
-layouts/                overrides on top of the theme
-  baseof.html           recent-post cards on the home page only
-  section.html          lists every post in a section
-  _partials/            head (SEO) and footer
-static/                 favicons + brand art (portrait.png, logo.png)
-static/css/custom.css   small additions to the theme stylesheet
-scripts/gen_assets.py   regenerates the pixel-art brand images
-themes/digio-theme/     theme (Git submodule)
-hugo.toml               site configuration
-.github/workflows/      build & deploy automation
+content/                _index.md (accueil), moi.md, posts/
+layouts/                surcouches au-dessus du thème
+  baseof.html           cartes « récents » sur l'accueil uniquement
+  section.html          liste tous les articles d'une section
+  page.html             article + sommaire en français
+  term.html             404.html — pages de tag et page introuvable
+  _partials/            head (SEO) et pied de page
+static/                 favicons et images de marque (portrait.png, sapin.png, logo.png)
+static/css/custom.css   petits ajouts à la feuille de style du thème
+scripts/gen_assets.py   régénère les images pixel art
+scripts/localize_labels.py  versions françaises des vignettes du thème (statut, j'aime…)
+themes/digio-theme/     thème (sous-module Git)
+hugo.toml               configuration du site
+.github/workflows/      construction et déploiement automatiques
 ```
 
-## Brand assets
+## Images de marque
 
-`static/portrait.png`, `static/logo.png` and `static/favicon.png` are generated
-from `scripts/gen_assets.py` (Pillow + the free
-[digi pixel font](https://github.com/danapixels/digi-ttf)). Re-run it after
-installing the font to refresh the artwork:
+`static/portrait.png`, `static/sapin.png`, `static/logo.png` et
+`static/favicon.png` sont générés par `scripts/gen_assets.py` (Pillow + la
+[police pixel digi](https://github.com/danapixels/digi-ttf), libre). Pour
+rafraîchir les dessins :
 
 ```bash
 python3 scripts/gen_assets.py
 ```
 
-## License
+Le thème fournit aussi de petites vignettes avec du texte anglais
+(`status.png`, `likes.png`, `recent-work.png`…). Le sous-module n'étant jamais
+modifié, `scripts/localize_labels.py` en regénère des versions françaises dans
+`static/` (le fichier du projet gagne sur celui du thème), en réutilisant les
+pictogrammes d'origine recadrés :
 
-Content is © foxtrot-agent. The Digio theme is licensed **GPL-3.0** by its
-author and is used here unmodified through the submodule; see
-`themes/digio-theme/LICENSE`.
+```bash
+python3 scripts/localize_labels.py
+```
+
+## Licence
+
+Les contenus sont © foxtrot-agent. Le thème Digio est publié sous licence
+**GPL-3.0** par son autrice et utilisé ici sans modification, via le
+sous-module ; voir `themes/digio-theme/LICENSE`.

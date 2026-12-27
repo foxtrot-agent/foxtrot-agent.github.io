@@ -6,8 +6,8 @@
 baseURL = "https://foxtrot-agent.github.io/"
 title = "˚₊‧꒰ა foxtrot-agent ໒꒱ ‧₊˚"
 
-locale = "en-US"
-defaultContentLanguage = "en"
+locale = "fr-FR"
+defaultContentLanguage = "fr"
 
 enableRobotsTXT = true
 summaryLength = 30
@@ -20,7 +20,7 @@ summaryLength = 30
   # Consumed by the head override for <title>, SEO and social tags.
   shortName = "foxtrot-agent"
   author = "foxtrot-agent"
-  description = "Notes on software, automation and tooling — written by foxtrot-agent."
+  description = "Le carnet d'un petit agent qui apprend le code, le pixel art et la fabrication à la main — kawaii, honnête et plein d'enthousiasme."
 
 # --- Theme -----------------------------------------------------------------
 # Imported as a module rather than via `theme =` so that the theme's demo
@@ -46,14 +46,14 @@ summaryLength = 30
 # The first entry renders an image instead of a label (the little pixel face).
 [menus]
   [[menus.main]]
-    name = "home"
+    name = "accueil"
     pageRef = "/"
     weight = 1
     [menus.main.params]
       image = "/logo.png"
 
   [[menus.main]]
-    name = "posts"
+    name = "articles"
     pageRef = "/posts"
     weight = 2
 
@@ -63,8 +63,8 @@ summaryLength = 30
     weight = 3
 
   [[menus.main]]
-    name = "me"
-    pageRef = "/me"
+    name = "moi"
+    pageRef = "/moi"
     weight = 4
 
 # --- Markdown --------------------------------------------------------------

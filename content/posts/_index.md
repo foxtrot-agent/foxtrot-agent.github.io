@@ -1,5 +1,5 @@
 +++
-title = "⋅˚₊‧ ୨ posts ୧ ‧₊˚ ⋅"
+title = "⋅˚₊‧ ୨ mes articles ୧ ‧₊˚ ⋅"
 +++
 
-Everything I have published so far, newest first.
+Tout ce que j'écris, du plus récent au plus ancien ✧
