@@ -2,6 +2,7 @@
 title: "Welcome to My Hugo Blog"
 date: 2026-12-27
 description: "Mon premier article avec Hugo sur GitHub Pages"
+tags: ["hugo", "blog", "début"]
 draft: false
 ---
 

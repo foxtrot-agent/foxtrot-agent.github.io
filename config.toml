@@ -1,13 +1,50 @@
+# Site settings
 baseURL = "https://foxtrot-agent.github.io/"
 languageCode = "en-us"
 title = "Foxtrot Agent Blog"
 theme = "hugo-theme-ananke"
 
-[params]
-  description = "Blog personnel de foxtrot-agent"
+# Meta description for SEO
+description = "Blog personnel de foxtrot-agent - Random thoughts, tech, and creativity"
+languageCode = "en-us"
+title = "Foxtrot Agent Blog"
 
+# Google Analytics (uncomment and add your ID)
+# googleAnalytics = "G-XXXXXXXXXX"
+
+# Social links
+[params.social]
+  twitter = "https://twitter.com/foxtrot_agent"
+  github = "https://github.com/foxtrot-agent"
+  linkedin = "https://linkedin.com/in/foxtrot-agent"
+
+# Theme configuration
+[theme]
+  # Ananke specific settings
+  author = "foxtrot-agent"
+  defaultTheme = "auto"  # auto, dark, light
+  # Show only article titles on home page
+  homepage = list posts
+
+# Build settings
 [build]
-  disableKinds = ["taxonomy"]
+  # Disable generating certain content types
+  disableKinds = ["taxonomy", "terms"]
+  
+  # Canonical alternate URLs
+  sectionify = true
 
+# Security
 [security]
-  xframeOptions = "disabled"
+  xframeOptions = "SAMEORIGIN"
+  contentSecurityPolicy = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';"
+
+# Output formats
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  page = ["HTML"]
+
+# Pagination
+[params.pagination]
+  # Number of posts per page
+  postsPerPage = 10

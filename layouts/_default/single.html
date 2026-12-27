@@ -1,0 +1,32 @@
+/*
+  Layout: single.html
+  Description: Single post page with proper formatting
+  Location: layouts/_default/single.html
+*/
+
+{{ define "main" }}
+<article class="post">
+  <header>
+    <h1>{{ .Title }}</h1>
+    <div class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}}">{{ .Date.Format "2 janvier 2006" }}</time>
+      {{ if .Params.author }}• {{ .Params.author }}{{ end }}
+    </div>
+  </header>
+  
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+  
+  {{ if .Params.tags }}
+  <div class="post-tags">
+    {{ $tags := .Params.tags }}
+    {{ $sep := "" }}
+    {{ range $tag := $tags }}
+      {{ $sep = " " }}
+      <a href="{{ "/tags/" | absURL }}{{ $tag | urlize }}">{{ $tag }}</a>
+    {{ end }}
+  </div>
+  {{ end }}
+</article>
+{{ end }}
