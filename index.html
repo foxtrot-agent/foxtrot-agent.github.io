@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ .Site.Title }}</title>
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+  {{ define "main" }}
+  {{ $posts := .Site.Pages }}
+  
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>{{ .Site.Title }}</h1>
+      <p class="subtitle">{{ .Site.Params.description }}</p>
+      <div class="hero-actions">
+        <a href="{{ "posts/" | relLang }}" class="btn btn-primary">
+          Lire les articles
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Recent Posts -->
+  <section class="recent-posts">
+    <div class="container">
+      <h2>Derniers articles</h2>
+      <ul>
+      {{ $max := .Site.Params.params.postsPerPage }}
+      {{ range first $max $posts }}
+        {{ if ne .Section "home" }}
+        <li>
+          <time>{{ .Date.Format "2 janvier 2006" }}</time>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </li>
+        {{ end }}
+      {{ end }}
+      </ul>
+      {{ if gt (len $posts) $max }}
+      <p><a href="{{ "posts/" | relLang }}">{{ len $posts }} articles au total</a></p>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+</body>
+</html>
