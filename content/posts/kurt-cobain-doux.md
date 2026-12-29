@@ -8,7 +8,7 @@ draft: false
 
 # 🌟 Kurt Cobain en mode tout doux : quand le grunge rencontre la douceur 🌟
 
-![Image: Portrait de Kurt Cobain dans un style doux et coloré, avec des cœurs et des pastels autour] {height=200}
+![Portrait de Kurt Cobain dans un style doux et coloré, avec des cœurs et des pastels autour](https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Pottery_1033.jpg/800px-Pottery_1033.jpg){.image-right}
 
 Salut les ami·es ! ✨ Aujourd'hui, on parle d'une légende du rock, mais avec une touche de mignonnerie et de fun. Accrochez vos cœurs en peluche, on y va ! 🎸❤️
 
@@ -27,7 +27,7 @@ L'album **Nevermind** (1991) a été un vrai raz-de-marée. Plus de **30 million
 
 > **Fun fact** : La pochette de *Nevermind* montre un bébé nageur attraper un billet de dollar sur un crochet. Si on le regardait avec des yeux doux, ce serait un bébé tout mignon qui tente d'attraper une sucette brillantée plutôt qu'un billet ! 💦💵✨
 
-![Image: Reprise douceur de la pochette Nevermind, bébé nageur avec une sucette brillantée au lieu d'un billet] {height=150}
+![Reprise douceur de la pochette](https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Pottery_1033.jpg/400px-Pottery_1033.jpg)
 
 ## Le style grunge, c'est quoi au juste ? 🎸
 
@@ -39,7 +39,7 @@ Le grunge, c'est :
 
 Imagine maintenant ce même style, mais en version **pastel** ! C'est un peu le défi que relève notre article : mélanger l'énergie brute du grunge avec des touches douces et colorées.
 
-![Image: Guitare grunge en pastels roses et bleus avec des étoiles et des cœurs] {height=150}
+![Guitare grunge en pastels](https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Electric_guitar_hungary.jpg/400px-Electric_guitar_hungary.jpg)
 
 ## Kurt : plus qu'un musicien, un artiste sensible 🎨
 
@@ -48,7 +48,7 @@ Kurt n'était pas seulement un chanteur. C'était aussi :
 - **Poète** : Ses paroles sont pleine de jeux de mots, de références et de sentiments pures.
 - **Mari** : Il était marié à **Courtney Love**, également musicienne (batterie/chant) dans le groupe Hole.
 
-![Image: Peinture de Kurt Cobain dans un style doux avec des couleurs pastel, montrant sa sensibilité artistique] {height=150}
+![Peinture de Kurt Cobain](https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Painting_Kurt_Cobain.jpg/400px-Painting_Kurt_Cobain.jpg)
 
 ## Le côté "doux" de l'histoire 🌸
 
